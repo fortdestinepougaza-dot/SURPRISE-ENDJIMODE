@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>DESTINÉ & KETLINE | Éternité ❤️</title>
+  
+  <!-- Polices Modernes & Luxe -->
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@1,700&family=Poppins:wght@300;400;600&family=Dancing+Script:wght@700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+  <style>
+    :root {
+      --primary-color: #ff4b7d;
+      --glass-bg: rgba(255, 255, 255, 0.12);
+      --text-color: #ffffff;
+    }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+    body {
+      margin: 0; padding: 0;
+      display: flex; justify-content: center; align-items: center;
+      min-height: 100vh;
+      background: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), url('font.jpg');
+      background-size: cover;
+      background-position: center;
+      background-attachment: fixed;
+      font-family: 'Poppins', sans-serif;
+      color: var(--text-color);
+      overflow: hidden;
+    }
+
+    /* --- GUIRLANDES --- */
+    .garlands {
+      position: fixed; top: 0; left: 0; width: 100%; height: 50px;
+      z-index: 2000; display: none; justify-content: space-around;
+    }
+
+    .light {
+      width: 12px; height: 18px; border-radius: 50%;
+      background: #fff; animation: twinkle 1s infinite alternate;
+    }
+
+    @keyframes twinkle {
+      from { opacity: 0.3; background: #ff7eb3; }
+      to { opacity: 1; background: #fff; box-shadow: 0 0 15px #fff; }
+    }
+
+    /* --- CARTE PRINCIPALE --- */
+    .container { width: 90%; max-width: 400px; z-index: 10; transition: all 0.5s ease; }
+
+    .card {
+      background: var(--glass-bg);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 30px;
+      padding: 35px 25px;
+      text-align: center;
+      box-shadow: 0 15px 35px rgba(0,0,0,0.5);
+      max-height: 90vh;
+      overflow-y: auto;
+      scrollbar-width: none;
+    }
+    .card::-webkit-scrollbar { display: none; }
+
+    .profile-img {
+      width: 120px; height: 120px; border-radius: 50%;
+      object-fit: cover; border: 3px solid #fff; margin-bottom: 15px;
+    }
+
+    h1 { font-family: 'Dancing Script', cursive; font-size: 2rem; margin: 10px 0; }
+
+    #message { font-size: 1rem; line-height: 1.6; margin: 15px 0; font-weight: 300; }
+
+    #proposal {
+      display: none; font-family: 'Playfair Display', serif; font-style: italic;
+      font-size: 2.2rem; margin-top: 20px; line-height: 1.2;
+    }
+
+    /* --- BOUTONS --- */
+    .btn-main {
+      background: #fff; color: var(--primary-color);
+      border: none; padding: 15px 30px; border-radius: 50px;
+      font-weight: 600; cursor: pointer; font-size: 0.9rem;
+      display: inline-flex; align-items: center; gap: 10px;
+      width: 100%; justify-content: center; margin-top: 15px;
+    }
+
+    #yesBtn { display: none; background: #2ecc71; color: white; animation: pulseGreen 2s infinite; }
+
+    @keyframes pulseGreen {
+      0% { box-shadow: 0 0 0 0 rgba(46, 204, 113, 0.7); }
+      70% { box-shadow: 0 0 0 10px rgba(46, 204, 113, 0); }
+    }
+
+    /* --- ECRAN FINAL (MODIFIÉ) --- */
+    #yesScreen {
+      position: fixed; top:0; left:0; width:100%; height:100%;
+      background: rgba(0, 0, 0, 0.94);
+      display:none; flex-direction: column;
+      justify-content:center; align-items:center;
+      z-index: 1500; padding: 20px;
+      text-align: center;
+    }
+
+    /* NOUVELLE POLICE ICI */
+    #yesScreen h2 {
+      font-family: 'Playfair Display', serif;
+      font-style: italic; /* Donne un côté très romantique et chic */
+      font-size: clamp(2.2rem, 10vw, 4rem);
+      color: #ffffff;
+      margin: 0;
+      letter-spacing: 1px;
+      text-shadow: 0 0 20px rgba(255, 75, 125, 0.5);
+    }
+
+    .names {
+      font-family: 'Poppins', sans-serif;
+      font-weight: 600;
+      font-size: clamp(1rem, 5vw, 1.5rem);
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      margin-top: 30px;
+      color: #fff;
+    }
+
+    .sub-text {
+      font-family: 'Dancing Script', cursive;
+      font-size: 1.8rem;
+      color: var(--primary-color);
+      margin-top: 10px;
+    }
+
+    .icon-float { position: absolute; z-index: 1600; pointer-events: none; animation: fallIcon 3s linear forwards; }
+    @keyframes fallIcon { to { transform: translateY(110vh) rotate(360deg); opacity: 0; } }
+  </style>
+</head>
+<body>
+
+<div class="garlands" id="garlandContainer"></div>
+
+<div class="container" id="mainContent">
+  <div class="card" id="mainCard">
+    <img src="photo.jpeg" alt="Ketline" class="profile-img">
+    <h1>Ketline & Destiné</h1>
+    
+    <div id="message">Tu es l'élue de mon cœur... <i class="fas fa-heart" style="color: var(--primary-color);"></i></div>
+    <div id="proposal">Veux-tu m'épouser ?</div>
+    
+    <button id="startBtn" class="btn-main" onclick="showMessage()">
+      <i class="fas fa-envelope-open-text"></i> LIRE MON MESSAGE
+    </button>
+    
+    <button id="yesBtn" class="btn-main" onclick="sayYes()">
+      <i class="fas fa-ring"></i> OUI, JE LE VEUX !
+    </button>
+  </div>
+</div>
+
+<div id="yesScreen">
+  <i class="fas fa-heart" style="font-size: 2.5rem; color: var(--primary-color); margin-bottom: 20px;"></i>
+  <h2>Elle a dit OUI !</h2>
+  <div class="names">DESTINÉ & KETLINE</div>
+  <div class="sub-text">Unis pour l'éternité...</div>
+</div>
+
+<audio id="music" src="song.mp3" loop></audio>
+
+<script>
+// Guirlandes
+const garland = document.getElementById('garlandContainer');
+for (let i = 0; i < 15; i++) {
+  const light = document.createElement('div');
+  light.classList.add('light');
+  light.style.animationDelay = (Math.random() * 2) + 's';
+  garland.appendChild(light);
+}
+
+const textContent = `Mon amour Ketline, 
+
+Aujourd’hui est un jour béni car il célèbre ta naissance. Tu es le plus beau cadeau que la vie m'ait offert. ✨
+
+Moi, Destiné, je veux passer chaque instant à tes côtés, chérir ton sourire et construire notre vie ensemble.
+
+Que Dieu guide nos pas et protège notre amour pour toujours.
+
+Je t’aime infiniment ❤️`;
+
+function showMessage() {
+  const messageEl = document.getElementById('message');
+  const startBtn = document.getElementById('startBtn');
+  const card = document.getElementById('mainCard');
+  const music = document.getElementById('music');
+  
+  music.play().catch(() => {});
+  startBtn.style.display = 'none';
+  messageEl.innerHTML = '';
+  
+  let i = 0;
+  function type() {
+    if (i < textContent.length) {
+      messageEl.innerHTML += textContent[i] === '\n' ? '<br>' : textContent[i];
+      i++;
+      card.scrollTop = card.scrollHeight;
+      setTimeout(type, 40);
+    } else {
+      document.getElementById('proposal').style.display = 'block';
+      document.getElementById('yesBtn').style.display = 'inline-flex';
+      setTimeout(() => card.scrollTop = card.scrollHeight, 100);
+    }
+  }
+  type();
+}
+
+function sayYes() {
+  document.getElementById('mainContent').style.opacity = '0';
+  setTimeout(() => {
+    document.getElementById('mainContent').style.display = 'none';
+    document.getElementById('garlandContainer').style.display = 'flex';
+    document.getElementById('yesScreen').style.display = 'flex';
+    for (let i = 0; i < 60; i++) { setTimeout(createFloatingIcon, i * 80); }
+  }, 500);
+}
+
+function createFloatingIcon() {
+  const icon = document.createElement('i');
+  const icons = ['fa-heart', 'fa-ring', 'fa-star'];
+  const randomIcon = icons[Math.floor(Math.random() * icons.length)];
+  icon.classList.add('fas', randomIcon, 'icon-float');
+  icon.style.left = Math.random() * 90 + 'vw';
+  icon.style.top = '-5vh';
+  icon.style.fontSize = Math.random() * 10 + 20 + 'px';
+  icon.style.color = Math.random() > 0.5 ? '#ff4b7d' : '#fff';
+  document.body.appendChild(icon);
+  setTimeout(() => icon.remove(), 3000);
+}
+</script>
+
+</body>
+</html>
